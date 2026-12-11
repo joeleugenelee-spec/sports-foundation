@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sports Foundation Inc — Bronx youth programs since 1969</title>
+<meta name="description" content="Sports Foundation Inc (SFI): summer camp, trips, sports and mentoring for Bronx kids since 1969. 871B Westchester Ave, Bronx, NY.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#060b18; --navy:#0b1733; --navy2:#12224a; --sky:#5ad2f4; --sky2:#9ae6fb; --pink:#ff6fae; --sun:#ffd23f;
+  --white:#f4f8ff; --mute:#9fb0d0; --line:rgba(154,230,251,.16);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--white);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.9}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--sky)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:700 16px Archivo,sans-serif;padding:18px 30px;border-radius:999px;background:var(--sky);color:var(--ink);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(0,0,0,.6);background:var(--sky2)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--sky);background:rgba(90,210,244,.08)}
+.btn .arr{transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;transition:background .3s,backdrop-filter .3s}
+nav.solid{background:rgba(6,11,24,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.02em}
+.logo b{font-family:Anton,sans-serif;font-weight:400;font-size:26px;color:var(--sky);letter-spacing:.04em}
+.logo span{font-size:13px;color:var(--mute);font-weight:600}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:600}
+nav ul a{text-decoration:none;color:var(--mute);transition:color .2s}
+nav ul a:hover{color:var(--white)}
+.navcta{padding:11px 20px;font-size:14px}
+@media(max-width:860px){nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero .bg{position:absolute;inset:-6%;background:url(photos/sf-47.jpg) center 35%/cover;filter:saturate(1.05);transform:scale(1.12);animation:kb 18s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(6,11,24,.55),rgba(6,11,24,.25) 75%),linear-gradient(180deg,rgba(6,11,24,.55) 0%,transparent 25%,transparent 60%,var(--ink) 100%)}
+.hero-in{position:relative;z-index:2;padding:0 5vw}
+.mark{font-size:clamp(130px,27vw,360px);display:flex;justify-content:center;gap:.02em;color:var(--white)}
+.mark i{font-style:normal;display:inline-block;opacity:0;transform:translateY(60%) rotate(6deg);animation:rise 1s var(--ease) forwards;color:#fff;text-shadow:0 20px 60px rgba(0,0,0,.55)}
+.mark i:nth-child(2){animation-delay:.12s}.mark i:nth-child(3){animation-delay:.24s}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero h1{font:600 clamp(19px,2.2vw,26px)/1.35 Archivo,sans-serif;max-width:640px;margin:10px auto 34px;color:#dbe6fb;opacity:0;animation:fade .9s .6s var(--ease) forwards}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero .btn{opacity:0;animation:fade .9s .8s var(--ease) forwards}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.since{position:absolute;bottom:34px;left:0;right:0;z-index:2;display:flex;justify-content:center;gap:12px;align-items:center;font-size:13px;color:var(--mute);font-weight:600;opacity:0;animation:fade 1s 1.1s forwards}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--white)}
+.dot{width:8px;height:8px;border-radius:50%;background:#7b879e}
+.badge.open .dot{background:#37e08a;box-shadow:0 0 0 0 rgba(55,224,138,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(55,224,138,0)}100%{box-shadow:0 0 0 0 rgba(55,224,138,0)}}
+
+/* sections */
+section{position:relative;padding:140px 0}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.big{font-size:clamp(54px,8.5vw,128px)}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:#c4d2ec;max-width:620px}
+
+/* statement */
+.statement{text-align:center}
+.statement .big span{color:var(--sky)}
+.statement .lede{margin:28px auto 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:80px}
+.stats div{background:var(--ink);padding:38px 20px;text-align:center}
+.stats .n{font-family:Anton,sans-serif;line-height:1;font-size:clamp(46px,6vw,76px);color:var(--white)}
+.stats .l{color:var(--mute);font-size:14px;font-weight:600;margin-top:6px}
+@media(max-width:700px){.stats{grid-template-columns:1fr}}
+
+/* film strip */
+.film{padding:40px 0 140px;overflow:hidden}
+.strip{display:flex;gap:18px;width:max-content;animation:scroll 60s linear infinite}
+.strip:hover{animation-play-state:paused}
+.strip img{height:clamp(240px,34vw,420px);width:auto;border-radius:18px;object-fit:cover;aspect-ratio:3/4}
+.strip img.w{aspect-ratio:4/3}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* programs */
+.programs .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:60px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:960px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+.card{position:relative;border-radius:24px;overflow:hidden;min-height:460px;display:flex;align-items:flex-end;isolation:isolate;cursor:default}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(6,11,24,.95))}
+.card:hover img{transform:scale(1.07)}
+.card .c{padding:28px}
+.card .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(90,210,244,.16);color:var(--sky);margin-bottom:14px}
+.card h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:38px;line-height:.95;margin-bottom:10px}
+.card p{color:#c4d2ec;font-size:15px;line-height:1.55}
+
+/* day timeline */
+.day{background:linear-gradient(180deg,var(--ink),var(--navy) 40%,var(--ink))}
+.day-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+@media(max-width:900px){.day-grid{grid-template-columns:1fr}}
+.day-photo{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.day-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s var(--ease),transform 1.4s var(--ease)}
+.day-photo img.on{opacity:1;transform:none}
+.steps{list-style:none;margin-top:40px;border-left:2px solid var(--line)}
+.steps li{padding:16px 0 16px 28px;position:relative;cursor:pointer;transition:opacity .3s}
+.steps li::before{content:"";position:absolute;left:-7px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--navy2);border:2px solid var(--line);transition:all .3s}
+.steps li .t{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.1em}
+.steps li .w{font-size:22px;font-weight:700;margin-top:4px}
+.steps li .d{font-size:15px;color:#b6c5e3;line-height:1.5;max-height:0;overflow:hidden;transition:max-height .5s var(--ease),margin .3s}
+.steps li.on::before{background:var(--sky);border-color:var(--sky);box-shadow:0 0 0 6px rgba(90,210,244,.15)}
+.steps li.on .t{color:var(--sky)}
+.steps li.on .d{max-height:90px;margin-top:6px}
+.steps li:not(.on){opacity:.55}
+.steps li:hover{opacity:1}
+
+/* finder */
+.finder{text-align:center}
+.ages{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:44px 0 30px}
+.ages button{font:700 17px Archivo,sans-serif;padding:16px 26px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--white);cursor:pointer;transition:all .25s var(--ease)}
+.ages button:hover{border-color:var(--sky)}
+.ages button.on{background:var(--sky);color:var(--ink);border-color:var(--sky);transform:translateY(-2px)}
+.result{max-width:720px;margin:0 auto;min-height:150px;padding:30px 34px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(90,210,244,.08),rgba(255,111,174,.05));text-align:left;transition:opacity .3s}
+.result h4{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;margin-bottom:8px}
+.result p{color:#c4d2ec;line-height:1.6}
+.result .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.07)}
+
+/* gallery */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 34px}
+.filters button{font:600 14px Archivo,sans-serif;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;transition:all .2s}
+.filters button.on,.filters button:hover{color:var(--ink);background:var(--white);border-color:var(--white)}
+.grid{columns:4 240px;column-gap:14px}
+.grid figure{break-inside:avoid;margin-bottom:14px;border-radius:16px;overflow:hidden;cursor:zoom-in;position:relative;transition:opacity .4s,transform .4s var(--ease)}
+.grid figure img{width:100%;transition:transform .8s var(--ease)}
+.grid figure:hover img{transform:scale(1.05)}
+.grid figure.hide{display:none}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,6,14,.94);display:none;align-items:center;justify-content:center;padding:4vw}
+.lb.on{display:flex;animation:fade .3s}
+.lb img{max-height:88vh;max-width:92vw;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb .x{top:22px;right:22px}.lb .p{left:22px;top:50%}.lb .n{right:22px;top:50%}
+.lb .cnt{position:absolute;bottom:24px;color:var(--mute);font-size:13px;font-weight:600}
+
+/* reviews */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+.q{padding:34px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.q .stars{color:var(--sun);letter-spacing:3px;margin-bottom:16px}
+.q blockquote{font-size:19px;line-height:1.5;font-weight:500}
+.q cite{display:block;margin-top:18px;font-style:normal;color:var(--mute);font-size:14px;font-weight:600}
+.rating{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.rating .n{font-family:Anton,sans-serif;font-size:84px;color:var(--sun)}
+
+/* join */
+.join{background:radial-gradient(ellipse at 20% 0%,rgba(90,210,244,.16),transparent 60%),radial-gradient(ellipse at 90% 100%,rgba(255,111,174,.12),transparent 60%)}
+.join-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+@media(max-width:900px){.join-grid{grid-template-columns:1fr}}
+.panel{position:sticky;top:100px;border:1px solid var(--line);border-radius:28px;padding:40px;background:rgba(6,11,24,.65);backdrop-filter:blur(10px)}
+.stepper{display:flex;gap:6px;margin-bottom:28px}
+.stepper i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .4s}
+.stepper i.on{background:var(--sky)}
+.qstep{display:none}
+.qstep.on{display:block;animation:fade .45s var(--ease)}
+.qstep h4{font-size:26px;font-weight:800;margin-bottom:20px;letter-spacing:-.01em}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;font:600 16px Archivo,sans-serif;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--white);cursor:pointer;transition:all .2s}
+.opts button:hover{border-color:var(--sky);background:rgba(90,210,244,.08);transform:translateX(4px)}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.field input{width:100%;font:500 16px Archivo,sans-serif;padding:15px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;outline:none;transition:border .2s}
+.field input:focus{border-color:var(--sky)}
+.done{text-align:center;padding:20px 0}
+.done .ok{width:74px;height:74px;border-radius:50%;background:var(--sky);color:var(--ink);display:grid;place-items:center;font-size:34px;margin:0 auto 20px;animation:pop .6s var(--ease)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.info{display:grid;gap:14px;margin-top:36px}
+.info a,.info div{display:flex;gap:16px;align-items:center;padding:20px 22px;border-radius:18px;border:1px solid var(--line);text-decoration:none;background:rgba(255,255,255,.02);transition:border .2s,background .2s}
+.info a:hover{border-color:var(--sky);background:rgba(90,210,244,.06)}
+.info .ic{width:44px;height:44px;border-radius:12px;background:rgba(90,210,244,.12);display:grid;place-items:center;color:var(--sky);flex:none}
+.info small{display:block;color:var(--mute);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.info strong{font-size:17px}
+.hours{width:100%;font-size:14px;color:#c4d2ec}
+.hours td{padding:3px 0}.hours td:last-child{text-align:right}
+.hours tr.today td{color:var(--sky);font-weight:700}
+.map{margin-top:14px;border-radius:18px;overflow:hidden;border:1px solid var(--line);height:220px;filter:grayscale(.2) invert(.9) hue-rotate(180deg)}
+.map iframe{width:100%;height:100%;border:0}
+
+footer{border-top:1px solid var(--line);padding:50px 0 40px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.demo{color:#7b879e}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.mark i,.hero h1,.hero .btn,.since{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#top"><b>SFI</b><span>Sports Foundation Inc</span></a>
+  <ul>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#day">A day at SFI</a></li>
+    <li><a href="#photos">Photos</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a class="btn navcta" href="#join">Sign up</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="bg" id="herobg"></div>
+  <div class="hero-in">
+    <div class="mark display" aria-label="SFI"><i>S</i><i>F</i><i>I</i></div>
+    <h1>Summer camp, trips, sports and mentors for <em>Bronx kids</em>. Since 1969.</h1>
+    <a class="btn" href="#join">Sign your child up <span class="arr">→</span></a>
+  </div>
+  <div class="since"><span class="badge" id="openBadge"><span class="dot"></span><span id="openText">Checking hours…</span></span><span>871B Westchester Ave, Bronx</span></div>
+</header>
+
+<section class="statement">
+  <div class="wrap reveal">
+    <h2 class="display big">Over 55 years<br>of <span>Bronx summers.</span></h2>
+    <p class="lede">A neighborhood nonprofit on Westchester Ave. Kids get a safe place to go, staff who know them by name, and a summer full of trips, games and new friends.</p>
+    <div class="stats">
+      <div><div class="n" data-count="1969">1969</div><div class="l">Serving the Bronx since</div></div>
+      <div><div class="n">4.3★</div><div class="l">Rating from 22 Google reviews</div></div>
+      <div><div class="n">8–13</div><div class="l">Ages in our summer program</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="film" aria-hidden="true"><div class="strip" id="strip"></div></div>
+
+<section class="programs" id="programs">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><h2 class="display big">What kids do here</h2></div>
+      <p class="lede" style="max-width:420px">One program, run by the same staff all summer. Here is what fills the days.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal"><img src="thumbs/sf-07.jpg" alt="SFI campers at the Bronx Zoo" loading="lazy"><div class="c"><span class="tag">Trips</span><h3>Out almost every day</h3><p>The Bronx Zoo, arcades, parks and city outings. Parents say the kids went on trips nearly every day.</p></div></article>
+      <article class="card reveal"><img src="thumbs/sf-13.jpg" alt="Kids playing basketball outdoors" loading="lazy"><div class="c"><span class="tag">Sports</span><h3>Play every day</h3><p>Basketball, soccer and park time with lunch outside. It's in our name.</p></div></article>
+      <article class="card reveal"><img src="thumbs/sf-50.jpg" alt="Kids planting in a garden activity" loading="lazy"><div class="c"><span class="tag">Arts &amp; crafts</span><h3>Make something</h3><p>Planting, crafts and projects at the park tables, with counselors helping out.</p></div></article>
+      <article class="card reveal"><img src="thumbs/sf-33.jpg" alt="SFI staff and kids at the center" loading="lazy"><div class="c"><span class="tag">The center</span><h3>A room of their own</h3><p>Computer time, board games and a cool, bright space on Westchester Ave.</p></div></article>
+      <article class="card reveal"><img src="thumbs/sf-43.jpg" alt="Kids in costume at a center party" loading="lazy"><div class="c"><span class="tag">Events</span><h3>Parties &amp; holidays</h3><p>Costume days, celebrations and family events through the year.</p></div></article>
+      <article class="card reveal"><img src="thumbs/sf-40.jpg" alt="Youth worker in an SYEP shirt with kids in the park" loading="lazy"><div class="c"><span class="tag">Teens &amp; mentors</span><h3>Grow into a leader</h3><p>Older teens work alongside staff as counselors. Mentoring and counseling for families who need it.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="day" id="day">
+  <div class="wrap day-grid">
+    <div class="reveal">
+      <h2 class="display big">10 to 6.<br>Never boring.</h2>
+      <ul class="steps" id="steps">
+        <li class="on" data-img="sf-23"><div class="t">10:00 AM</div><div class="w">Drop-off &amp; check-in</div><div class="d">Kids get their SFI shirt on and meet their group and counselor.</div></li>
+        <li data-img="sf-07"><div class="t">11:00 AM</div><div class="w">Trip of the day</div><div class="d">The zoo, the arcade, a museum or a big park. We travel as a group.</div></li>
+        <li data-img="sf-24"><div class="t">1:00 PM</div><div class="w">Lunch at the park</div><div class="d">Lunch outside, then free play. Pack a water bottle and we keep it filled.</div></li>
+        <li data-img="sf-19"><div class="t">2:30 PM</div><div class="w">Games &amp; sports</div><div class="d">Basketball, relays and team games with everyone in.</div></li>
+        <li data-img="sf-42"><div class="t">4:00 PM</div><div class="w">Crafts, computers, board games</div><div class="d">Back at the center to cool down and make things.</div></li>
+        <li data-img="sf-49"><div class="t">6:00 PM</div><div class="w">Pick-up</div><div class="d">Staff tell you how the day went, good and bad. Parents count on that.</div></li>
+      </ul>
+    </div>
+    <div class="day-photo reveal" id="dayPhoto"></div>
+  </div>
+</section>
+
+<section class="finder">
+  <div class="wrap reveal">
+    <h2 class="display big">How old is your kid?</h2>
+    <div class="ages" id="ages">
+      <button data-a="young">Under 8</button>
+      <button data-a="camp" class="on">8 – 13</button>
+      <button data-a="teen">14 – 17</button>
+      <button data-a="adult">18+</button>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="wrap">
+    <div class="reveal">
+      <h2 class="display big">Real summers.<br>Real kids.</h2>
+    </div>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="trips">Trips</button>
+      <button data-f="park">Park &amp; sports</button>
+      <button data-f="center">At the center</button>
+      <button data-f="crew">The crew</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rating reveal"><span class="n">4.3</span><div><div style="color:var(--sun);font-size:22px;letter-spacing:3px">★★★★☆</div><div style="color:var(--mute);font-weight:600;margin-top:4px">22 reviews on Google</div></div></div>
+    <div class="quotes">
+      <figure class="q reveal"><div class="stars">★★★★★</div><blockquote>"Inexpensive and your children will enjoy the experience!"</blockquote><cite>Kadeatrice L. · Parent</cite></figure>
+      <figure class="q reveal"><div class="stars">★★★★★</div><blockquote>"My daughter loves it there and the staff is very respectful."</blockquote><cite>Google review · Parent</cite></figure>
+      <figure class="q reveal"><div class="stars">★★★★★</div><blockquote>"Staff and volunteers are friendly, helpful, knowledgeable and honest."</blockquote><cite>Lionel S. · Parent</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap join-grid">
+    <div class="reveal" id="visit">
+      <h2 class="display big">Save your<br>child a spot.</h2>
+      <p class="lede" style="margin-top:20px">Three quick questions. Juan Carlos and the team will call you back with dates, cost and what to bring.</p>
+      <div class="info">
+        <a href="tel:+17186659585"><span class="ic">☎</span><span><small>Call</small><strong>(718) 665-9585</strong></span></a>
+        <a href="mailto:jclizardi@sfinyc.org"><span class="ic">✉</span><span><small>Email Juan Carlos Lizardi</small><strong>jclizardi@sfinyc.org</strong></span></a>
+        <a href="https://maps.google.com/?q=Sports+Foundation+Inc+871B+Westchester+Ave+Bronx+NY+10459" target="_blank" rel="noopener"><span class="ic">⌖</span><span><small>Visit</small><strong>871B Westchester Ave, Bronx, NY 10459</strong></span></a>
+        <div><span class="ic">◷</span><table class="hours" id="hours"></table></div>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Map to Sports Foundation Inc" src="https://maps.google.com/maps?q=871B%20Westchester%20Ave%2C%20Bronx%2C%20NY%2010459&z=16&output=embed"></iframe></div>
+    </div>
+    <div class="panel reveal" id="form">
+      <div class="stepper"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="qstep on" data-s="0"><h4>Who's joining?</h4><div class="opts">
+        <button data-v="Ages 8–13 · Summer program">A kid, ages 8–13</button>
+        <button data-v="Teen 14–17">A teen, 14–17</button>
+        <button data-v="More than one kid">More than one kid</button>
+        <button data-v="Just have questions">I just have questions</button></div></div>
+      <div class="qstep" data-s="1"><h4>When are you looking at?</h4><div class="opts">
+        <button data-v="This summer">This summer</button>
+        <button data-v="After school / during the year">During the school year</button>
+        <button data-v="Not sure yet">Not sure yet</button></div></div>
+      <div class="qstep" data-s="2"><h4>How should we reach you?</h4>
+        <label class="field"><span>Parent or guardian name</span><input id="fName" autocomplete="name" placeholder="Your name"></label>
+        <label class="field"><span>Phone</span><input id="fPhone" type="tel" autocomplete="tel" placeholder="(718) 000-0000"></label>
+        <button class="btn" id="send" style="width:100%;justify-content:center;margin-top:8px">Request a call back <span class="arr">→</span></button>
+      </div>
+      <div class="qstep" data-s="3"><div class="done"><div class="ok">✓</div><h4>You're on the list.</h4><p class="lede" style="margin:0 auto;font-size:16px">We'll call you within a business day. Can't wait? Call <a href="tel:+17186659585" style="color:var(--sky)">(718) 665-9585</a>, Mon–Fri 10–6.</p><p id="sum" style="margin-top:18px;color:var(--mute);font-size:14px"></p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--white)">Sports Foundation Inc</b> · 871B Westchester Ave, Bronx, NY 10459 · (718) 665-9585</div>
+    <div class="demo">Concept demo, not the official site. Photos from the public Google listing.</div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><button class="x" aria-label="Close">✕</button><button class="p" aria-label="Previous">‹</button><img alt="Enlarged photo" src="photos/sf-23.jpg"><button class="n" aria-label="Next">›</button><div class="cnt"></div></div>
+
+<script>
+const P={
+ trips:[7,9,10,11,12,17,46,35],
+ park:[13,19,37,8,16,21,24,32,40,41,44,50,51,52,1,34],
+ center:[14,15,18,22,36,25,33,38,39,42,43],
+ crew:[23,45,47,48,49,20]
+};
+const wide=new Set([14,15,22,36,47,48]);
+const id=n=>'sf-'+String(n).padStart(2,'0');
+const all=[];for(const k in P)P[k].forEach(n=>all.push({n,k}));
+
+/* film strip */
+const pick=[23,7,13,49,21,37,11,33,16,45,24,42,12,52];
+const strip=document.getElementById('strip');
+strip.innerHTML=[...pick,...pick].map(n=>`<img src="thumbs/${id(n)}.jpg" alt="" ${wide.has(n)?'class="w"':''}>`).join('');
+
+/* gallery */
+const grid=document.getElementById('grid');
+grid.innerHTML=all.map((p,i)=>`<figure data-k="${p.k}" data-i="${i}"><img src="thumbs/${id(p.n)}.jpg" alt="Sports Foundation photo" loading="lazy"></figure>`).join('');
+document.getElementById('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+ grid.querySelectorAll('figure').forEach(f=>f.classList.toggle('hide',b.dataset.f!=='all'&&f.dataset.k!==b.dataset.f));};
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');let cur=0;
+const vis=()=>[...grid.querySelectorAll('figure:not(.hide)')].map(f=>+f.dataset.i);
+const show=i=>{cur=i;lbi.src='photos/'+id(all[i].n)+'.jpg';const v=vis();lb.querySelector('.cnt').textContent=(v.indexOf(i)+1)+' / '+v.length;};
+const step=d=>{const v=vis();show(v[(v.indexOf(cur)+d+v.length)%v.length]);};
+grid.onclick=e=>{const f=e.target.closest('figure');if(f){show(+f.dataset.i);lb.classList.add('on')}};
+lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('x'))lb.classList.remove('on');if(e.target.classList.contains('p'))step(-1);if(e.target.classList.contains('n'))step(1);};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+
+/* day timeline */
+const steps=[...document.querySelectorAll('#steps li')],dp=document.getElementById('dayPhoto');
+dp.innerHTML=steps.map((s,i)=>`<img src="photos/${s.dataset.img}.jpg" alt="" ${i?'':'class="on"'}>`).join('');
+const dimgs=[...dp.querySelectorAll('img')];let di=0,timer;
+const setDay=i=>{di=i;steps.forEach((s,j)=>s.classList.toggle('on',j===i));dimgs.forEach((m,j)=>m.classList.toggle('on',j===i));};
+const auto=()=>{clearInterval(timer);timer=setInterval(()=>setDay((di+1)%steps.length),4200)};
+steps.forEach((s,i)=>s.onclick=()=>{setDay(i);auto()});auto();
+
+/* age finder */
+const R={
+ young:['Not yet, but soon','Our summer program starts at age 8. Call us and we will put you on the list or point you to a good program nearby.',['Call (718) 665-9585','Waitlist for age 8']],
+ camp:['Summer program','Co-ed, ages 8–13. Trips almost every day, park time and lunch outside, arts and crafts, computer time and board games. Mon–Fri, 10 to 6.',['Trips','Sports','Arts & crafts','Computer time','Board games']],
+ teen:['Junior counselors','Teens help run the summer with our staff: real responsibility, a reference for later, and mentors who show up.',['Leadership','Work experience','Mentoring']],
+ adult:['Work or volunteer with us','Counselors, coaches and volunteers keep SFI running. Reach out to Juan Carlos to see what is open.',['Counselors','Coaches','Volunteers']]
+};
+const res=document.getElementById('result');
+const setAge=k=>{const [h,p,c]=R[k];res.style.opacity=0;setTimeout(()=>{res.innerHTML=`<h4>${h}</h4><p>${p}</p><div class="chips">${c.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`;res.style.opacity=1},180)};
+document.getElementById('ages').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#ages button').forEach(x=>x.classList.toggle('on',x===b));setAge(b.dataset.a)};
+setAge('camp');
+
+/* hours + live badge (New York time) */
+const H=[null,[10,18],[10,18],[10,18],[10,18],[10,18],null];const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const ny=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));const today=ny.getDay(),hr=ny.getHours()+ny.getMinutes()/60;
+document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===today?'today':''}"><td>${D[d]}</td><td>${H[d]?'10 am – 6 pm':'Closed'}</td></tr>`).join('');
+const t=H[today],ob=document.getElementById('openBadge'),ot=document.getElementById('openText');
+if(t&&hr>=t[0]&&hr<t[1]){ob.classList.add('open');ot.textContent='Open now · until 6 pm'}
+else{let n=today,s=0;do{n=(n+1)%7;s++}while(!H[n]);ot.textContent=(t&&hr<t[0])?'Closed · opens 10 am today':'Closed · opens '+(s===1?'tomorrow':D[n])+' 10 am'}
+
+/* sign-up flow (demo: no data leaves the page) */
+const qs=[...document.querySelectorAll('.qstep')],bars=[...document.querySelectorAll('.stepper i')],ans=[];
+const go=i=>{qs.forEach((q,j)=>q.classList.toggle('on',j===i));bars.forEach((b,j)=>b.classList.toggle('on',j<=i))};
+document.querySelectorAll('.opts').forEach((o,i)=>o.onclick=e=>{const b=e.target.closest('button');if(!b)return;ans[i]=b.dataset.v;go(i+1)});
+document.getElementById('send').onclick=()=>{const n=document.getElementById('fName'),p=document.getElementById('fPhone');
+ if(!n.value.trim()){n.focus();return}if(p.value.replace(/\D/g,'').length<10){p.focus();return}
+ document.getElementById('sum').textContent=ans.join(' · ');go(3)};
+
+/* nav + reveal + hero parallax */
+const nav=document.getElementById('nav'),bg=document.getElementById('herobg');
+addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>40);if(scrollY<innerHeight)bg.style.translate=`0 ${scrollY*.3}px`},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.cards,.quotes')?(i%3)*.1:0)+'s';io.observe(el)});
+</script>
+</body>
+</html>
