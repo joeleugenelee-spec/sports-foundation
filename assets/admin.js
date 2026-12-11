@@ -186,7 +186,7 @@ $('#drawerIn').addEventListener('submit', async e => {
 /* ---------------- CSV ---------------- */
 $('#exportCsv').addEventListener('click', () => {
   const head = ['Signed up','Status','Parent','Relationship','Phone','Email','Prefers','Best time','Language','Program','When','Interests','Children','Health notes','Emergency contact','Emergency phone','May pick up','Message','Heard from'];
-  const cell = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+  const cell = v => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g,'""')}"`; };
   const lines = visible().map(r => [fmtTime(r.created_at), label(r.status), r.parent_name, r.relationship, r.phone, r.email, r.contact_pref, r.best_time, r.language, r.program, r.timing, (r.interests||[]).join('; '),
     (r.children||[]).map(c => `${c.first} ${c.last} (${c.age})`).join('; '), (r.children||[]).filter(c => c.health).map(c => `${c.first}: ${c.health}`).join('; '),
     r.emergency_name, r.emergency_phone, r.pickup_names, r.message, r.heard_from].map(cell).join(','));
