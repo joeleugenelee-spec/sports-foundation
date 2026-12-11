@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Staff · Sports Foundation Inc</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/admin.css?v=3">
+</head>
+<body class="admin">
+
+<!-- SIGN IN -->
+<section class="auth" id="authView" hidden>
+  <div class="auth-card">
+    <span class="seal" aria-hidden="true">SFI</span>
+    <h1>Staff sign-in</h1>
+    <p class="muted" id="authHint">Enter your work email. We'll send you a sign-in code.</p>
+    <form id="emailForm" class="auth-form">
+      <label class="f"><span>Email</span><input id="authEmail" type="email" autocomplete="email" required placeholder="you@sfinyc.org"></label>
+      <button class="btn btn-primary btn-lg" type="submit">Email me a code</button>
+    </form>
+    <form id="codeForm" class="auth-form" hidden>
+      <label class="f"><span>Code from the email</span><input id="authCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" required></label>
+      <button class="btn btn-primary btn-lg" type="submit">Sign in</button>
+      <button class="btn btn-quiet" type="button" id="codeBack">Use a different email</button>
+    </form>
+    <p class="err-msg" id="authErr" role="alert"></p>
+    <a class="back-site" href="./">← Back to the website</a>
+  </div>
+</section>
+
+<!-- NOT AN ADMIN -->
+<section class="auth" id="denyView" hidden>
+  <div class="auth-card">
+    <span class="seal" aria-hidden="true">SFI</span>
+    <h1>No access yet</h1>
+    <p class="muted"><b id="denyEmail"></b> isn't on the staff list. Ask an SFI admin to add your email, then sign in again.</p>
+    <button class="btn btn-quiet" id="denyOut">Sign out</button>
+  </div>
+</section>
+
+<!-- APP -->
+<div class="app" id="appView" hidden>
+  <aside class="side">
+    <a class="brand" href="./"><span class="seal" aria-hidden="true">SFI</span><span class="brand-t"><b>Sports Foundation</b><small>Staff</small></span></a>
+    <nav class="side-nav">
+      <button class="on" data-view="families"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5M14.5 14.6c2.6-.5 5.5.7 6.2 4.4"/></svg>Families</button>
+      <button data-view="team"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Staff access</button>
+    </nav>
+    <div class="side-foot">
+      <span class="who" id="whoAmI"></span>
+      <button class="link" id="signOut">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- FAMILIES -->
+    <section id="familiesView">
+      <header class="top">
+        <div><h1>Families</h1><p class="muted" id="greet">Everyone who signed up through the website.</p></div>
+        <div class="top-actions">
+          <button class="btn btn-quiet btn-sm" id="refresh">Refresh</button>
+          <button class="btn btn-quiet btn-sm" id="exportCsv">Export CSV</button>
+        </div>
+      </header>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="toolbar">
+        <div class="tabs" id="statusTabs" role="tablist"></div>
+        <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="q" type="search" placeholder="Search parent, child, phone…" aria-label="Search families"></label>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tbl" id="tbl">
+          <thead><tr><th>Parent</th><th>Kids</th><th>Program</th><th>Phone</th><th>Signed up</th><th>Status</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden></div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="teamView" hidden>
+      <header class="top"><div><h1>Staff access</h1><p class="muted">People on this list can sign in here and see every family's information.</p></div></header>
+      <form class="add-admin" id="addAdmin">
+        <label class="f"><span>Add a staff email</span><input id="newAdmin" type="email" placeholder="name@sfinyc.org" required></label>
+        <button class="btn btn-primary" type="submit">Give access</button>
+      </form>
+      <p class="err-msg" id="teamErr" role="alert"></p>
+      <ul class="admins" id="admins"></ul>
+    </section>
+  </main>
+</div>
+
+<!-- DETAIL DRAWER -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Family details">
+  <div class="drawer-in" id="drawerIn"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
+<script src="assets/config.js?v=3"></script>
+<script src="assets/admin.js?v=3"></script>
+</body>
+</html>
